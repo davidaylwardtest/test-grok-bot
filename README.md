@@ -22,7 +22,7 @@ npx --yes serve -l 8080
 
 Open [http://localhost:8080](http://localhost:8080).
 
-The page needs network access for Leaflet (CDN) and Carto/OSM map tiles. You should see a dark ops dashboard, 15 labeled vehicles, live motion on the map, and a filterable fleet list.
+The page needs network access for Leaflet (CDN) and Carto/OSM map tiles. You should see a light ops dashboard, 15 labeled vehicles, live motion on the map, and a filterable fleet list.
 
 ## Engineering bot
 
