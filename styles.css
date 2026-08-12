@@ -205,8 +205,9 @@ button {
 .workspace {
   flex: 1;
   display: grid;
-  grid-template-columns: 1fr var(--sidebar);
+  grid-template-columns: var(--sidebar) 1fr;
   min-height: 0;
+  position: relative;
 }
 
 .map-pane {
@@ -255,7 +256,7 @@ button {
   flex-direction: column;
   min-height: 0;
   background: var(--bg-elev);
-  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
 }
 
 .sidebar-head {
@@ -510,14 +511,15 @@ button {
 
   .sidebar {
     position: absolute;
-    top: var(--topbar);
-    right: 0;
+    top: 0;
+    left: 0;
     bottom: 0;
     width: min(360px, 92vw);
-    transform: translateX(100%);
+    transform: translateX(-100%);
     transition: transform 0.2s ease;
     z-index: 600;
     box-shadow: var(--shadow);
+    border-right: 1px solid var(--line);
   }
 
   .sidebar.is-open {
