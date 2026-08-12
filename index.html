@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VTrack — Fleet View</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1518'/%3E%3Cpath d='M8 20h16l-2 4H10l-2-4zm2-9h12l2 7H8l2-7z' fill='%235eead4'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="22" height="22">
+              <path d="M7 19.5h18l-2.2 4.2H9.2L7 19.5zm2.4-9.2h13.2L25 17.2H7l2.4-6.9z" fill="currentColor" />
+              <circle cx="11" cy="25.2" r="1.6" fill="currentColor" />
+              <circle cx="21" cy="25.2" r="1.6" fill="currentColor" />
+            </svg>
+          </span>
+          <div class="brand-text">
+            <strong>VTrack</strong>
+            <span>Fleet View</span>
+          </div>
+        </div>
+
+        <div class="filters" role="tablist" aria-label="Vehicle status filter">
+          <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter" data-filter="moving" role="tab" aria-selected="false">Moving</button>
+          <button class="filter" data-filter="idle" role="tab" aria-selected="false">Idle</button>
+        </div>
+
+        <div class="topbar-meta">
+          <div class="live-pill" title="Simulated GPS feed">
+            <span class="live-dot"></span>
+            Live
+          </div>
+          <div class="count-block">
+            <span id="vehicle-count">0</span>
+            <small>vehicles</small>
+          </div>
+          <time id="clock" datetime=""></time>
+          <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Toggle fleet list">
+            Fleet
+          </button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <main class="map-pane">
+          <div id="map" role="application" aria-label="Fleet map"></div>
+          <div class="map-legend" aria-hidden="true">
+            <span><i class="swatch moving"></i> Moving</span>
+            <span><i class="swatch idle"></i> Idle</span>
+            <span><i class="swatch offline"></i> Offline</span>
+          </div>
+        </main>
+
+        <aside class="sidebar" id="sidebar">
+          <div class="sidebar-head">
+            <h1>Active fleet</h1>
+            <p id="status-summary">Tracking simulated GPS</p>
+          </div>
+          <div class="stat-row" id="stat-row">
+            <div class="stat">
+              <b id="stat-moving">0</b>
+              <span>Moving</span>
+            </div>
+            <div class="stat">
+              <b id="stat-idle">0</b>
+              <span>Idle</span>
+            </div>
+            <div class="stat">
+              <b id="stat-offline">0</b>
+              <span>Offline</span>
+            </div>
+          </div>
+          <div class="vehicle-list" id="vehicle-list" role="listbox" aria-label="Vehicles"></div>
+          <section class="detail" id="detail" hidden>
+            <header>
+              <p class="detail-kicker">Selected unit</p>
+              <h2 id="detail-title">—</h2>
+            </header>
+            <dl>
+              <div><dt>Status</dt><dd id="detail-status">—</dd></div>
+              <div><dt>Speed</dt><dd id="detail-speed">—</dd></div>
+              <div><dt>Heading</dt><dd id="detail-heading">—</dd></div>
+              <div><dt>Last ping</dt><dd id="detail-ping">—</dd></div>
+            </dl>
+          </section>
+        </aside>
+      </div>
+    </div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="app.js"></script>
+  </body>
+</html>
