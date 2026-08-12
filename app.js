@@ -220,7 +220,7 @@
     attributionControl: true,
   }).setView([37.7749, -122.4313], 13);
 
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
     attribution:
       '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
     subdomains: "abcd",
@@ -232,7 +232,7 @@
   });
 
   const trail = L.polyline([], {
-    color: "#5eead4",
+    color: "#0f9d8a",
     weight: 3,
     opacity: 0.55,
     dashArray: "6 8",
@@ -379,9 +379,9 @@
 
   function truckIcon(vehicle) {
     const color = {
-      [STATUS.MOVING]: "#34d399",
-      [STATUS.IDLE]: "#f5c15a",
-      [STATUS.OFFLINE]: "#7b8790",
+      [STATUS.MOVING]: "#059669",
+      [STATUS.IDLE]: "#d97706",
+      [STATUS.OFFLINE]: "#6b7280",
     }[vehicle.status];
 
     const selected = vehicle.id === state.selectedId ? " is-selected" : "";
