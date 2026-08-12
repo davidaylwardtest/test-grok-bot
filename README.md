@@ -4,7 +4,7 @@ Sample repo for testing an engineering bot that opens PRs from Jira Bugs.
 
 ## Fleet View demo
 
-Static single-page fleet dashboard (**VTrack**). No backend, auth, or live GPS — trucks move on simulated paths over a Leaflet map.
+Static single-page fleet dashboard (**FleetTrack**). No backend, auth, or live GPS — trucks move on simulated paths over a Leaflet map.
 
 ### Run locally
 
