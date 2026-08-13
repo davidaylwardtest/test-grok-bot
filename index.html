@@ -78,7 +78,20 @@
               <span>Offline</span>
             </div>
           </div>
-          <div class="vehicle-list" id="vehicle-list" role="listbox" aria-label="Vehicles"></div>
+          <label class="vehicle-search" for="vehicle-search">
+            <span class="vehicle-search-label">Search by vehicle name</span>
+            <input
+              type="search"
+              id="vehicle-search"
+              placeholder="Search vehicles"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </label>
+          <div class="vehicle-list-wrap">
+            <div class="vehicle-list" id="vehicle-list" role="listbox" aria-label="Vehicles"></div>
+            <p class="empty-state" id="vehicle-empty" hidden>No vehicles found</p>
+          </div>
           <section class="detail" id="detail" hidden>
             <header>
               <p class="detail-kicker">Selected unit</p>
@@ -109,6 +122,7 @@
       integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
       crossorigin=""
     ></script>
+    <script src="fleet-search.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
