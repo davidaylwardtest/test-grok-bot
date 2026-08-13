@@ -191,6 +191,7 @@
 
   const state = {
     filter: "all",
+    search: "",
     selectedId: null,
     follow: false,
     lastUi: 0,
@@ -213,6 +214,8 @@
     detailPing: document.getElementById("detail-ping"),
     sidebar: document.getElementById("sidebar"),
     sidebarToggle: document.getElementById("sidebar-toggle"),
+    search: document.getElementById("vehicle-search"),
+    empty: document.getElementById("vehicle-empty"),
   };
 
   const map = L.map("map", {
@@ -502,6 +505,11 @@
       });
     });
 
+    els.search.addEventListener("input", () => {
+      state.search = els.search.value;
+      applySearch();
+    });
+
     els.list.addEventListener("click", (event) => {
       const row = event.target.closest(".vehicle-row");
       if (!row) return;
@@ -589,13 +597,33 @@
     return vehicle.status === state.filter;
   }
 
+  function matchesSearch(vehicle) {
+    return FleetSearch.matchesVehicleName(vehicle.name, state.search);
+  }
+
+  function matchesList(vehicle) {
+    return matchesFilter(vehicle) && matchesSearch(vehicle);
+  }
+
+  function applySearch() {
+    applyListVisibility();
+  }
+
   function applyFilter() {
-    vehicles.forEach((vehicle) => {
-      const row = els.list.querySelector(`[data-id="${vehicle.id}"]`);
-      if (row) row.classList.toggle("is-hidden", !matchesFilter(vehicle));
-    });
+    applyListVisibility();
     refreshMarkers();
     els.count.textContent = String(vehicles.filter(matchesFilter).length);
+  }
+
+  function applyListVisibility() {
+    let visible = 0;
+    vehicles.forEach((vehicle) => {
+      const row = els.list.querySelector(`[data-id="${vehicle.id}"]`);
+      const show = matchesList(vehicle);
+      if (show) visible += 1;
+      if (row) row.classList.toggle("is-hidden", !show);
+    });
+    els.empty.hidden = visible > 0;
   }
 
   function refreshMarkers() {
