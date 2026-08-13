@@ -379,7 +379,7 @@
 
   function truckIcon(vehicle) {
     const color = {
-      [STATUS.MOVING]: "#059669",
+      [STATUS.MOVING]: "#38bdf8",
       [STATUS.IDLE]: "#d97706",
       [STATUS.OFFLINE]: "#6b7280",
     }[vehicle.status];
